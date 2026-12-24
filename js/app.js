@@ -5,7 +5,7 @@
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const { ds, pd, today, addD, rel, mmss, p2, ex, num, isMain } = DB;
-  const VERSION = '1.5.0';
+  const VERSION = '1.6.0';
 
   /* ---------- 아이콘 ---------- */
   const P = {
@@ -361,10 +361,11 @@
   function barHtml(p, S, it) {
     const T = DB.S.timer;
     if (T && !T.end0) return `<span class="fill" id="tf"></span><button data-a="timerMore" style="text-align:left"><small>휴식 타이머</small><div class="n"><span id="tl">${mmss((T.end - Date.now()) / 1e3)}</span>/${mmss(T.total)}</div></button><button class="ib" data-a="timerMore" aria-label="타이머 조절">${I('right')}</button><span class="grow"></span>${IB(DB.S.settings.volume ? 'vol' : 'mute', 'volume', '소리 크기')}${IB('skip', 'skipRest', '휴식 건너뛰기')}`;
-    const n = nextIdx(it);
-    if (n >= 0) return `<button data-a="openSet" data-n="${n}" data-force="1" style="text-align:left"><small>다음 세트 &nbsp;<span style="font-size:15px">${setNo(it, n)}</span></small><div class="n">${vals(it, it.sets[n]).map(v => `${v[0]}<small> ${v[1]}</small>`).join(' &nbsp;')}</div></button><button class="ib" data-a="openSet" data-n="${n}" data-force="1" aria-label="다음 세트 펼치기">${I('right')}</button><button class="pill" data-a="chk" data-n="${n}">다음 세트 체크</button>`;
+    // 끝난 세트 비율만큼 파란색으로 채움(웜업 포함, 건너뛴 세트 제외). 쉬는 동안에는 위의 초록 타이머가 나옴
+    const n = nextIdx(it), A = it.sets.filter(s => s.t !== 'S'), pc = n < 0 ? 100 : 100 * A.filter(s => s.d).length / A.length, fill = `<span class="fill done" id="df" style="width:${pc}%"></span>`;
+    if (n >= 0) return `${fill}<button data-a="openSet" data-n="${n}" data-force="1" style="text-align:left"><small>다음 세트 &nbsp;<span style="font-size:15px">${setNo(it, n)}</span></small><div class="n">${vals(it, it.sets[n]).map(v => `${v[0]}<small> ${v[1]}</small>`).join(' &nbsp;')}</div></button><button class="ib" data-a="openSet" data-n="${n}" data-force="1" aria-label="다음 세트 펼치기">${I('right')}</button><button class="pill" data-a="chk" data-n="${n}">다음 세트 체크</button>`;
     const nx = S.items.findIndex(x => nextIdx(x) >= 0);
-    return `<span>${nx < 0 ? '오늘 운동을 모두 마쳤습니다' : '이 운동을 마쳤습니다'}</span><button class="pill" ${nx < 0 ? 'data-a="back">완료' : `data-a="wkGo" data-n="${nx}">다음 운동`}</button>`;
+    return `${fill}<span>모든 세트 완료함</span><button class="pill" ${nx < 0 ? 'data-a="back">완료' : `data-a="wkGo" data-n="${nx}">다음 운동`}</button>`;
   }
   ACT.wkGo = o => { const p = top(); p.i = +o.n; p.open = null; render(true); };
   ACT.wkMove = o => { const { p, S } = W(), i = p.i + o.s; if (i >= 0 && i < S.items.length) ACT.wkGo({ n: i }); };

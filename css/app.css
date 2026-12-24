@@ -144,30 +144,31 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .dots button:after{content:"";width:11px;height:11px;border-radius:50%;background:#77777b}
 .dots .fin:after{background:#3c6b3c}
 .dots .on:after{background:var(--blue)}
-.wh{display:flex;align-items:center;padding:3px 14px 0 16px;font-weight:500}
-.ws{display:grid;grid-template-columns:repeat(3,1fr);padding:0 16px 12px;border-bottom:1px solid var(--line);font-size:12px;color:#a3a4ab;line-height:1.35}
-.ws .v{font-size:20px;color:#d8d8dd;line-height:1.3}
-.ws .v small{font-size:12px;color:#77787f}
+.wh{display:flex;align-items:center;padding:2px 14px 0 16px;font-weight:500;font-size:14px}
+.ws{display:grid;grid-template-columns:repeat(3,1fr);padding:0 16px 12px;border-bottom:1px solid var(--line);font-size:10.5px;color:#a3a4ab;line-height:1.35}
+.ws .v{font-size:17px;color:#d8d8dd;line-height:1.3}
+.ws .v small{font-size:10.5px;color:#77787f}
 .ws .lb{display:flex;align-items:center;gap:5px;height:20px}
-.ws .lb .ic{width:15px;height:15px}
+.ws .lb .ic{width:13px;height:13px}
 .ws .calc{color:var(--blue);display:inline-grid;vertical-align:middle;padding:6px 10px;margin:-6px 0}
-.ws .calc .ic{width:19px;height:19px}
-.xm{display:block;width:100%;color:var(--blue);padding:12px 20px 14px;text-align:center;white-space:pre-wrap}
-.set{position:relative;min-height:54px}
+.ws .calc .ic{width:16px;height:16px}
+.xm{display:block;width:100%;color:var(--blue);padding:10px 20px 12px;text-align:center;white-space:pre-wrap;font-size:13px}
+.set{position:relative;min-height:49px}
 .set.dn .l{opacity:.38}
 .set .l,.set .rs{cursor:pointer}
-.set .l{display:flex;align-items:center;height:36px;padding:0 6px 0 0}
-.set .ck{width:38px;height:40px;display:grid;place-items:center;color:#6b6c73}
-.set .ck .ic{width:20px;height:20px}
+.set .l{display:flex;align-items:center;height:33px;padding:0 6px 0 0}
+.set .ck{width:32px;height:36px;padding-left:4px;display:grid;place-items:center;color:#6b6c73}
+.set .ck .ic{width:17px;height:17px}
 .set.tpW .ck{color:#1d5a1d}
-.set .ty{width:39px;height:31px;border:1px solid #6b6c73;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px}
-.set .ty .ic{width:15px;height:15px;margin:0 -4px 0 1px}
-.set .v{display:flex;margin-left:28px;font-size:17px;width:112px;gap:20px;white-space:nowrap}
-.set .v small{font-size:11px;color:#77787f;margin-left:1px}
-.set .v span:first-child{min-width:44px;text-align:right}
-.set .del{color:#a5a6ac;margin-left:10px}
+.set .ty{width:35px;height:28px;border:1px solid #6b6c73;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:12px}
+.set .ty .ic{width:13px;height:13px;margin:0 -4px 0 1px}
+.set .v{display:flex;flex:none;margin-left:10px;font-size:14.5px;min-width:92px;gap:14px;white-space:nowrap}
+.set .v small{font-size:9.5px;color:#77787f;margin-left:1px}
+.set .v span:first-child{min-width:42px;text-align:right}
+.set .del{color:#a5a6ac;margin-left:0}
+.set .del .ic{width:18px;height:18px}
 .set .op{margin-left:auto}
-.set .rs{font-size:12px;padding-left:26px;line-height:17px;color:#c9c9cf}
+.set .rs{font-size:10.5px;padding-left:20px;line-height:16px;color:#c9c9cf}
 .set.dn .rs{opacity:.38}
 .ed{padding:0 16px 1px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .ed .f{display:flex;align-items:center;height:50px}
@@ -181,15 +182,16 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .ed .b{width:46px;height:46px;border-radius:14px;background:var(--pri);border:1px solid #2f63b8;margin-left:4px;font-weight:500;font-size:14px;flex:none}
 .ed .b:active,.big:active,.fab:active{filter:brightness(1.3)}
 .wt{display:flex;justify-content:space-between;flex:none;margin-top:-46px;position:relative;z-index:1}
-.wt button{height:39px;border-radius:20px;background:#1a1c1be8;color:var(--blue);display:flex;align-items:center;gap:7px;padding:0 14px;font-size:14.5px;white-space:nowrap}
-.wt .ic{width:17px;height:17px}
-.bar{height:70px;background:#5f5e62;display:flex;align-items:center;padding:0 12px 0 16px;position:relative;overflow:hidden;flex:none;margin-top:4px}
+.wt button{height:39px;border-radius:20px;background:#1a1c1be8;color:var(--blue);display:flex;align-items:center;gap:7px;padding:0 14px;font-size:13.5px;white-space:nowrap}
+.wt .ic{width:16px;height:16px}
+.bar{height:56px;background:#5f5e62;display:flex;align-items:center;padding:0 12px 0 16px;position:relative;overflow:hidden;flex:none;margin-top:4px}
 .bar.wrap{margin-bottom:calc(14px + env(safe-area-inset-bottom))}
 .bar .fill{position:absolute;left:0;top:0;bottom:0;background:#0a6a0a}
+.bar .fill.done{background:#00429b}
 .bar>*{position:relative}
-.bar small{font-size:12px;color:#d8d8dd}
-.bar .n{font-size:21px;line-height:1.2}
-.bar .pill{height:50px;border-radius:25px;margin-left:auto;padding:0 26px}
+.bar small{font-size:11px;color:#d8d8dd}
+.bar .n{font-size:19px;line-height:1.15}
+.bar .pill{height:40px;border-radius:20px;margin-left:auto;padding:0 22px}
 
 /* 떠다니는 타이머 */
 #float{position:absolute;z-index:60;width:62px;height:62px;border-radius:50%;touch-action:none;display:grid;place-items:center;font-size:15px;font-weight:500;color:#0a9a0a;box-shadow:0 2px 8px #0007}
@@ -301,7 +303,7 @@ input[type=range]{accent-color:var(--blue);width:140px}
 .li{display:flex;align-items:center;width:100%;text-align:left;min-height:52px;border-bottom:1px solid var(--line);gap:8px;padding:6px 0}
 #toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#e4e4ea;color:#1b1c20;padding:10px 18px;border-radius:22px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88%;width:max-content;text-align:center;font-size:14px}
 #toast.on{opacity:1}
-@media(max-width:350px){.te{padding:6px 4px 10px}.te .q{gap:4px}.te .q>.ib{flex-basis:30px;width:30px}.te input,.te select{padding:0 1px}.ed .f>label{width:94px}.cat{grid-template-columns:108px 1fr}.wt button{padding:0 9px;font-size:13px;gap:4px}.set .v{margin-left:14px;width:104px}.tg button{padding:0 5px;font-size:12.5px}}
+@media(max-width:350px){.te{padding:6px 4px 10px}.te .q{gap:4px}.te .q>.ib{flex-basis:30px;width:30px}.te input,.te select{padding:0 1px}.ed .f>label{width:94px}.cat{grid-template-columns:108px 1fr}.wt button{padding:0 9px;font-size:13px;gap:4px}.tg button{padding:0 5px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* 구글 로그인이 풀렸을 때 알림 */
