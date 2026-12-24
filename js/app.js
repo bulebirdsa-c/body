@@ -5,7 +5,7 @@
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const { ds, pd, today, addD, rel, mmss, p2, ex, num, isMain } = DB;
-  const VERSION = '1.6.0';
+  const VERSION = '1.6.1';
 
   /* ---------- 아이콘 ---------- */
   const P = {
@@ -440,9 +440,18 @@
   /* ---------- 휴식 타이머 ---------- */
   let ac, gain, osc = [], bellAt = 0;
   function audio() { try { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; ac = new A(); gain = ac.createGain(); gain.connect(ac.destination); gain.gain.value = DB.S.settings.volume / 100; } if (ac.state !== 'running') ac.resume(); } catch (e) { } }
+  // 맑은 종소리 '띠링 띠링'. 종은 배음이 정수배가 아니고(2.76, 5.4배) 높은 배음이 먼저 사라진다
+  function ring(c, out, t) {
+    const L = [];
+    [[0, 1568, .3], [.11, 2093, .6], [.46, 1568, .3], [.57, 2093, .8]].forEach(([o, f, d]) => [[1, .5, 1], [2.76, .16, .5], [5.4, .05, .25]].forEach(([m, v, k]) => {
+      const w = c.createOscillator(), g = c.createGain(), a = t + o, e = a + d * k; w.frequency.value = f * m;
+      g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(v, a + .004); g.gain.exponentialRampToValueAtTime(.0005, e); w.connect(g); g.connect(out); w.start(a); w.stop(e + .01); L.push(w);
+    }));
+    return L;
+  }
   function bell(inSec) { // 정해진 시각에 울리도록 미리 예약
     hush(); if (!ac) return; const t = ac.currentTime + Math.max(0, inSec); bellAt = t;
-    [[0, 880], [.28, 880], [.56, 1320]].forEach(([o, f], k) => { const w = ac.createOscillator(), g = ac.createGain(); w.type = 'triangle'; w.frequency.value = f; const a = t + o, L = k === 2 ? .7 : .2; g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(1, a + .015); g.gain.setValueAtTime(1, a + L * .6); g.gain.linearRampToValueAtTime(0, a + L); w.connect(g); g.connect(gain); w.start(a); w.stop(a + L + .02); osc.push(w); });
+    osc = ring(ac, gain, t);
   }
   function hush() { osc.forEach(o => { try { o.stop(); } catch (e) { } o.disconnect(); }); osc = []; bellAt = 0; }
   function setVol(v) { DB.S.settings.volume = v; if (gain) gain.gain.value = v / 100; }
@@ -481,7 +490,7 @@
   addEventListener('resize', () => { if (!fl.hidden) place(); });
   ACT.skipRest = () => { stopTimer(); commit(); };
   ACT.volume = () => { const el = dialog('소리 크기', `<div style="display:flex;align-items:center;gap:12px;padding:10px 0">${I('vol')}<input type="range" min="0" max="100" step="5" value="${DB.S.settings.volume}" style="flex:1;width:auto" aria-label="소리 크기"><span id="vv" style="width:44px;text-align:right">${DB.S.settings.volume}%</span></div><p class="sub">휴대폰의 미디어 소리 크기도 함께 확인해주세요.</p>`, [['들어보기', () => { audio(); test(); return false; }], ['닫기', commit]]); $('input', el).oninput = e => { setVol(+e.target.value); $('#vv', el).textContent = e.target.value + '%'; DB.save(); }; };
-  function test() { if (!ac) return; const w = ac.createOscillator(); w.type = 'triangle'; w.frequency.value = 880; w.connect(gain); w.start(); w.stop(ac.currentTime + .3); }
+  let tst = []; function test() { if (!ac) return; tst.forEach(w => { try { w.stop(); } catch (e) { } w.disconnect(); }); tst = ring(ac, gain, ac.currentTime + .03); }
   ACT.timerMore = () => timerDlg();
   function timerDlg() { const el = dialog('휴식 타이머', `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${[-30, -10, 10, 30].map(n => `<button class="big" style="min-width:0;padding:0" data-t="${n}">${n > 0 ? '+' : ''}${n}초</button>`).join('')}</div>`, [['건너뛰기', () => { stopTimer(); DB.save(); if (top().n === 'wk') render(); else floatUpdate(); }], ['닫기']]); $$('[data-t]', el).forEach(b => b.onclick = () => { if (top().n === 'wk') shift(+b.dataset.t); else { const T = DB.S.timer; if (T && !T.end0) { const l = Math.max(1, (T.end - Date.now()) / 1e3 + +b.dataset.t); T.end = Date.now() + l * 1e3; T.total = Math.max(5, T.total + +b.dataset.t, Math.ceil(l)); DB.save(); bell(l); floatUpdate(); } } }); }
   let wl = null, wlBusy = false;
