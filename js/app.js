@@ -5,7 +5,7 @@
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const { ds, pd, today, addD, rel, mmss, p2, ex, num, isMain } = DB;
-  const VERSION = '1.6.1';
+  const VERSION = '1.6.2';
 
   /* ---------- 아이콘 ---------- */
   const P = {

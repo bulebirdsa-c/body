@@ -83,7 +83,7 @@
     };
     font(c, 25, 500); const w1 = Math.max(c.measureText('그마이지 body').width, c.measureText(d).width);
     box('app', W - 22 - w1 - 10, 12, w1 + 20, 82, () => { text(c, '그마이지 body', W - 22, 46, 25, col, 'right', 500); text(c, d, W - 22, 78, 25, col, 'right', 500); });
-    let y = W - 12;
+    const GAP = 12; let y = W - GAP; // 글자 상자 사이와 아래쪽 여백을 똑같이
     if (on.items && S.items.length) {
       const R = S.items.map(it => {
         const e = DB.ex(it.ex), m = it.sets.filter(DB.isMain); let r = '';
@@ -98,10 +98,10 @@
       let lh = Math.min(31, 330 / R.length), fs = Math.min(24, lh * .78); font(c, fs, 500);
       const wR = Math.max(...R.map(r => c.measureText(r[1]).width)), wL = Math.min(W - 44 - 30 - wR, Math.max(...R.map(r => c.measureText(r[0]).width)));
       const bw = Math.min(W - 24, wL + wR + 66), bh = R.length * lh + 18; const by = y; box('items', 12, y - bh, bw + 8, bh, () => R.forEach((r, i) => { const yy = by - bh + 9 + (i + .76) * lh; font(c, fs, 500); text(c, clip(c, r[0], wL), 22, yy, fs, col, 'left', 500); text(c, r[1], 10 + bw, yy, fs, col, 'right', 500); }));
-      y -= bh + 24;
+      y -= bh + GAP;
     }
     const L = []; if (on.time) L.push(T.min + '분'); if (on.sets) L.push(T.sets + '세트'); if (on.vol) L.push(DB.volText(T.vol));
-    if (L.length) { font(c, 24, 500); const ws = L.map(t => c.measureText(t).width), tot = ws.reduce((a, b) => a + b, 0) + 35 * (L.length - 1); const by = y; box('stat', 12, y - 49, tot + 20, 49, () => { let x = 22; L.forEach((t, i) => { text(c, t, x, by - 16, 24, col, 'left', 500); x += ws[i] + 35; }); }); y -= 49 + 24; }
+    if (L.length) { font(c, 24, 500); const ws = L.map(t => c.measureText(t).width), tot = ws.reduce((a, b) => a + b, 0) + 35 * (L.length - 1); const by = y; box('stat', 12, y - 49, tot + 20, 49, () => { let x = 22; L.forEach((t, i) => { text(c, t, x, by - 16, 24, col, 'left', 500); x += ws[i] + 35; }); }); y -= 49 + GAP; }
     if (on.name) { const w = names(c, S, null, 0, 25, col, 600, 500); box('name', 12, y - 49, w + 20, 49, () => names(c, S, 22, y - 16, 25, col, 600, 500)); }
     return B;
   }
